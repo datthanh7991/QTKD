@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+.vs/
+.vscode/
+*.user
+*.suo
+*.log
+*.zip
+*.mp4
+*.trx
+.env
+appsettings.Local.json
+secrets.json

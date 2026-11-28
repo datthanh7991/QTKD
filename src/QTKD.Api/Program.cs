@@ -1,0 +1,28 @@
+using Microsoft.EntityFrameworkCore;
+using QTKD.Api.Data;
+using QTKD.Api.Repositories;
+using QTKD.Api.Services;
+
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddControllers();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
+var connectionString = builder.Configuration.GetConnectionString("QtkdDb");
+if (string.IsNullOrWhiteSpace(connectionString))
+    throw new InvalidOperationException("Configure ConnectionStrings:QtkdDb using user-secrets. See README.");
+
+builder.Services.AddDbContext<QtkdDbContext>(options => options.UseNpgsql(connectionString));
+builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();
+builder.Services.AddScoped<IContractRepository, ContractRepository>();
+builder.Services.AddScoped<ICustomerService, CustomerService>();
+builder.Services.AddScoped<IContractService, ContractService>();
+
+var app = builder.Build();
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
+app.MapControllers();
+app.Run();
